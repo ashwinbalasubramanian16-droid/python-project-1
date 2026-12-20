@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot</title>
+    <style>
+      h1 {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 50px;
+        font-weight: bolder;
+        color: rgb(206, 14, 14);
+        position: relative;
+
+
+      }
+      .container {
+        z-index: 1;
+        width: 50%;
+        margin: 0 auto;
+        padding: 2.25rem 2rem;
+        background: rgba(252, 0, 0, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        gap: 10px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        color: white;
+      }
+      button {
+        background-color: rgb(250, 179, 0);
+        color: black;
+        font-weight: bold;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      h2 {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 50px;
+        font-weight: bolder;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+      }
+      h3, li {
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .history-box {
+        width: 50%;
+        margin: 20px auto;
+        padding: 1.5rem 2rem;
+        background: rgba(0, 0, 0, 0.55);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+      }
+      .top-right {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 15px;
+        z-index: 999;
+      }
+      body {
+        background-image: url("https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6uadxHvl1MPyEy6hQvYOlCcxHaTWpQmnZO61feMchvri2bTXWnBxFXxgx7-FrkU7QA-A_42YkGnkxoUBYbht30dIFnKDxFMfkMF8ojQaCUD3_Wk5YjdFuk1XbSL1KvtoTze4_r=s680-w680-h510-rw");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        min-height: 100vh;
+      }
+    </style>
+</head>
+<body>
+  <div class="top-right">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4VjtxdOAhIt9nQvZE-KlIo9X1Nxffp0dOSrSONR91yK5Uu2NLADnFZZD_ZVlebIwr9PtYpcVHXnS7QynndzCArJAQ6jVERsQHbgoy7VfNNePH2W9SioVKJeceAqe9hYZXYtStggw=s680-w680-h510-rw" height="150" width="200" alt="Crosspoint Technologies Logo">
+  </div>
+
+  <h1>Crosspoint Technologies</h1>
+  <h2>Chatbot</h2>
+
+  <form method="post" action="/">
+    <div class="container">
+      <div>
+        <label for="questionvar">Enter a question: </label>
+        <input type="text" id="questionvar" placeholder="type here" name="questionvar" required>
+        <button type="submit">answer is</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="history-box">
+    <h3>Result : {{ htmlresult }}</h3>
+    <h3>Past Conversations :</h3>
+    <ul>
+      {% for item in htmlhistory %}
+        <li><strong>You:</strong> {{ item.question }} — <strong>Bot:</strong> {{ item.answer }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
