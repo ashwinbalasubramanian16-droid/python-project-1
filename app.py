@@ -47,6 +47,7 @@ aliases = {
     "tell me a joke": "a joke",
 }
 
+
 @app.route("/", methods=["GET", "POST"])
 def shorten_stretch():
     cb = ""
