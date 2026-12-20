@@ -57,7 +57,7 @@ def shorten_stretch():
         bb = aliases.get(b, b)
         cb = chatbot_qa.get(bb, "Sorry, I don't understand that yet.")
         history.append({"question": raw_question, "answer": cb})
-    return render_template("index1.html", htmlresult=cb, htmlhistory=history)
+    return render_template("index.html", htmlresult=cb, htmlhistory=history)
 
 if __name__ == "__main__":
     app.run(port=5081, )
