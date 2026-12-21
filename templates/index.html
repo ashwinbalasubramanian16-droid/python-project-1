@@ -79,6 +79,61 @@
         background-position: center center;
         min-height: 100vh;
       }
+        #cp-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  animation: cpPopupFadeIn 0.5s ease 5s forwards;
+}
+
+#cp-popup-box {
+  background: rgba(25, 25, 25, 0.9);
+  border: 2px solid rgb(250, 179, 0);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+
+#cp-popup-box h2 {
+  font-size: 28px;
+  color: rgb(250, 179, 0);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+#cp-popup-box p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@keyframes cpPopupFadeIn {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
     </style>
 </head>
 <body>
@@ -94,7 +149,7 @@
       <div>
         <label for="questionvar">Enter a question: </label>
         <input type="text" id="questionvar" placeholder="type here" name="questionvar" required>
-        <button type="submit">answer is</button>
+        <button type="submit" >answer is</button>
       </div>
     </div>
   </form>
