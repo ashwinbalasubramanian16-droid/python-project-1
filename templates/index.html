@@ -1,141 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Chatbot</title>
-    <style>
-      body {
-        background-image: url("https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6uadxHvl1MPyEy6hQvYOlCcxHaTWpQmnZO61feMchvri2bTXWnBxFXxgx7-FrkU7QA-A_42YkGnkxoUBYbht30dIFnKDxFMfkMF8ojQaCUD3_Wk5YjdFuk1XbSL1KvtoTze4_r");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center center;
-        min-height: 100vh;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      }
+  <meta charset="UTF-8">
+  <title>Chatbot</title>
+  <style>
+    body {
+      background-image: url("https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6uadxHvl1MPyEy6hQvYOlCcxHaTWpQmnZO61feMchvri2bTXWnBxFXxgx7-FrkU7QA-A_42YkGnkxoUBYbht30dIFnKDxFMfkMF8ojQaCUD3_Wk5YjdFuk1XbSL1KvtoTze4_r");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-      /* THE SINGLE POP-UP WINDOW CONTAINING EVERYTHING */
-      .main-popup-window {
-        position: relative;
-        width: 90%;
-        max-width: 750px;
-        max-height: 88vh;
-        overflow-y: auto;
-        padding: 2.5rem;
-        background: rgba(15, 15, 20, 0.85);
-        border: 2px solid rgba(255, 255, 255, 0.25);
-        border-radius: 24px;
-        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+    /* THE SINGLE POP-UP WINDOW CONTAINING EVERYTHING */
+    .main-popup-window {
+      position: relative;
+      width: 90%;
+      max-width: 750px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      background: rgba(15, 15, 20, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      /* Hidden at first, then pops up */
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.92);
+      animation: popupAllInOne 0.6s ease 0.1s forwards;
+    }
 
-        /* Hidden for first 5 seconds, then pops up */
-        opacity: 0;
-        visibility: hidden;
-        transform: scale(0.92);
-        animation: popupAllInOne 0.6s ease 0.1s forwards;
+    @keyframes popupAllInOne {
+      to {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
       }
+    }
 
-      @keyframes popupAllInOne {
-        to {
-          opacity: 1;
-          visibility: visible;
-          transform: scale(1);
-        }
-      }
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
 
-      .popup-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        margin-bottom: 10px;
-      }
+    h1 {
+      font-size: 36px;
+      font-weight: bolder;
+      color: rgb(206, 14, 14);
+      margin: 0;
+    }
 
-      h1 {
-        font-size: 36px;
-        font-weight: bolder;
-        color: rgb(206, 14, 14);
-        margin: 0;
-      }
+    .logo-img {
+      border-radius: 10px;
+      object-fit: cover;
+    }
 
-      .logo-img {
-        border-radius: 10px;
-        object-fit: cover;
-      }
+    h2 {
+      font-size: 32px;
+      font-weight: bolder;
+      color: white;
+      text-align: center;
+      margin: 10px 0 20px 0;
+    }
 
-      h2 {
-        font-size: 32px;
-        font-weight: bolder;
-        color: white;
-        text-align: center;
-        margin: 10px 0 20px 0;
-      }
+    .container {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1.5rem;
+      background: rgba(252, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
 
-      .container {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 1.5rem;
-        background: rgba(252, 0, 0, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 16px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-        font-weight: bold;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: white;
-      }
+    input[type="text"] {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      margin: 0 8px;
+      width: 220px;
+    }
 
-      input[type="text"] {
-        padding: 8px 12px;
-        border-radius: 6px;
-        border: none;
-        margin: 0 8px;
-        width: 220px;
-      }
+    button {
+      background-color: rgb(250, 179, 0);
+      color: black;
+      font-weight: bold;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
 
-      button {
-        background-color: rgb(250, 179, 0);
-        color: black;
-        font-weight: bold;
-        padding: 8px 14px;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-      }
+    h3, li {
+      color: white;
+    }
 
-      h3, li {
-        color: white;
-      }
+    .history-box {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 20px;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 16px;
+    }
 
-      .history-box {
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 20px;
-        padding: 1.5rem;
-        background: rgba(0, 0, 0, 0.55);
-        border-radius: 16px;
-      }
-    </style>
+    .chatbox {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .msg {
+      max-width: 70%;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    /* GREEN HIGHLIGHT FOR USER QUESTION */
+    .user-highlight {
+      background-color: #28a745;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    /* WHITE HIGHLIGHT FOR BOT ANSWER */
+    .bot-highlight {
+      background-color: #ffffff;
+      color: #111111;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      display: inline-block;
+    }
+  </style>
 </head>
 <body>
-
 
   <div class="main-popup-window">
     <div class="popup-header">
       <h1>Crosspoint Technologies</h1>
-      <img class="logo-img" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4VjtxdOAhIt9nQvZE-KlIo9X1Nxffp0dOSrSONR91yK5Uu2NLADnFZZD_ZVlebIwr9PtYpcVHXnS7QynndzCArJAQ6jVERsQHbgoy7VfNNePH2W9SioVKJeceAqe9hYZXYtStggw=s680-w680-h510-rw"90" width="120" alt="Crosspoint Technologies Logo">
+      <img class="logo-img" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4VjtxdOAhIt9nQvZE-KlIo9X1Nxffp0dOSrSONR91yK5Uu2NLADnFZZD_ZVlebIwr9PtYpcVHXnS7QynndzCArJAQ6jVERsQHbgoy7VfNNePH2W9SioVKJeceAqe9hYZXYtStggw=s680-w680-h510-rw" height="90" width="120" alt="Crosspoint technologies logo">
     </div>
 
     <h2>Chatbot</h2>
 
     <form method="post" action="/">
       <div class="container">
-        <div>
+        <div class="chatbox">
           <label for="questionvar">Enter a question: </label>
           <input type="text" id="questionvar" placeholder="type here" name="questionvar" required>
           <button type="submit">answer is</button>
@@ -144,15 +175,29 @@
     </form>
 
     <div class="history-box">
-      <h3>Result : {{ htmlresult }}</h3>
+      <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
       <h3>Past Conversations :</h3>
       <ul>
         {% for item in htmlhistory %}
-          <li><strong>You:</strong> {{ item.question }} — <strong>Bot:</strong> {{ item.answer }}</li>
+        <li style="margin-bottom: 10px;">
+          <strong>> You:</strong> <span class="user-highlight">{{ item.question }}</span> <br>
+          <strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span>
+        </li>
         {% endfor %}
       </ul>
     </div>
   </div>
+
+  <script>
+    function addMessage(type, text) {
+      const chatbox = document.getElementById("chatbox");
+      const bubble = document.createElement("div");
+      bubble.className = "msg " + type; // "msg " plus the type ("user" or "bot")
+      bubble.textContent = text;
+      chatbox.appendChild(bubble); // add the bubble at the END of the box
+      chatbox.scrollTop = chatbox.scrollHeight; // scroll down to the newest message
+    }
+  </script>
 
 </body>
 </html>
