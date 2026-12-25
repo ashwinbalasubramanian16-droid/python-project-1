@@ -29,6 +29,7 @@ def home():
         raw_question = request.form.get("questionvar", "").strip()
 
 
+
         small_talk_reply, _ = find_small_talk(raw_question)
 
         if small_talk_reply:
