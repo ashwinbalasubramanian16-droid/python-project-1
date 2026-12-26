@@ -144,6 +144,9 @@
       border:1px solid red ;
       float:right;
     }
+    .right{
+    float:right
+    }
 
 
     .bot-highlight {
@@ -180,14 +183,14 @@
       <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
       <h3>Past Conversations :</h3>
 
-        <ul>
+
         {% for item in htmlhistory %}
-        <li style="margin-bottom: 10px;">
-          <strong>> You:</strong> <span class="user-highlight">{{ item.question }}</span> <br>
+         <div style="margin-bottom: 10px;" >
+          <strong class="right"> You:</strong> <span class="user-highlight">{{ item.question }}</span> <br>
           <strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span>
-        </li>
+        </div>
         {% endfor %}
-      </ul>
+
     </div>
   </div>
 
