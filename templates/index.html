@@ -20,7 +20,9 @@
 
     .main-popup-window {
       position: relative;
-      width: 90%;
+      left :627px;
+      top : 200px;
+      width: 30%;
       max-width: 750px;
       max-height: 88vh;
       overflow-y: auto;
@@ -141,12 +143,10 @@
       border-radius: 6px;
       font-weight: bold;
       display: inline-block;
-      border:1px solid red ;
 
     }
     .right{
     float:right;
-    border:1px solid red ;
     color:white;
     margin-bottom 10px;
     }
@@ -193,6 +193,8 @@
         {% for item in htmlhistory %}
          <div style="margin-bottom: 10px;" >
           <div class="right"><strong > You:</strong> <span class="user-highlight">{{ item.question }}</span> </div><br>
+             <br>
+             <br>
           <div style="color:white"><strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span></div>
         </div>
         {% endfor %}
