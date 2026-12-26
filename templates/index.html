@@ -17,7 +17,7 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    /* THE SINGLE POP-UP WINDOW CONTAINING EVERYTHING */
+
     .main-popup-window {
       position: relative;
       width: 90%;
@@ -133,7 +133,7 @@
       border-radius: 12px;
     }
 
-    /* GREEN HIGHLIGHT FOR USER QUESTION */
+
     .user-highlight {
       background-color: #28a745;
       color: white;
@@ -143,7 +143,7 @@
       display: inline-block;
     }
 
-    /* WHITE HIGHLIGHT FOR BOT ANSWER */
+
     .bot-highlight {
       background-color: #ffffff;
       color: #111111;
@@ -177,7 +177,8 @@
     <div class="history-box">
       <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
       <h3>Past Conversations :</h3>
-      <ul>
+
+        <ul>
         {% for item in htmlhistory %}
         <li style="margin-bottom: 10px;">
           <strong>> You:</strong> <span class="user-highlight">{{ item.question }}</span> <br>
