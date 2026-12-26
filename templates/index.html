@@ -192,8 +192,8 @@
 
         {% for item in htmlhistory %}
          <div style="margin-bottom: 10px;" >
-          <div class="right"><strong > You:</strong> <span class="user-highlight">{{ item.question }}</span> <br></div>
-          <strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span>
+          <div class="right"><strong > You:</strong> <span class="user-highlight">{{ item.question }}</span> </div><br>
+          <div style="color:white"><strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span></div>
         </div>
         {% endfor %}
 
