@@ -23,7 +23,8 @@ chatbot_qa = {
 def home():
     global misscount
     cb = ""
-
+    if request.method == "GET":
+        history.clear()
 
     if request.method == "POST":
         raw_question = request.form.get("questionvar", "").strip()
