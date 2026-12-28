@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chatbot</title>
   <style>
     body {
@@ -10,7 +10,8 @@
       background-size: cover;
       background-position: center center;
       overflow: hidden;
-     min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
       margin: 0;
       display: flex;
       justify-content: center;
@@ -18,25 +19,23 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-
     .main-popup-window {
-      position: relative;
+      width: 92%;
+      max-width: 460px;
+      height: 95%;
+      max-height: 720px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
 
-      left :627px;
-      top : 200px;
-      width: 30%;
-      max-width: 750px;
-      height: 50vh;
-      overflow-y: auto;
-      overflow-x:hidden;
-      padding: 2.5rem;
+      padding: 1.5rem;
       background: rgba(15, 15, 20, 0.85);
       border: 2px solid rgba(255, 255, 255, 0.25);
       border-radius: 24px;
       box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      /* Hidden at first, then pops up */
       opacity: 0;
       visibility: hidden;
       transform: scale(0.92);
@@ -53,14 +52,15 @@
 
     .popup-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 36px;
+      font-size: clamp(24px, 6vw, 36px);
       font-weight: bolder;
       color: rgb(206, 14, 14);
       margin: 0;
@@ -69,10 +69,12 @@
     .logo-img {
       border-radius: 10px;
       object-fit: cover;
+      max-width: 100%;
+      height: auto;
     }
 
     h2 {
-      font-size: 32px;
+      font-size: clamp(24px, 5vw, 32px);
       font-weight: bolder;
       color: white;
       text-align: center;
@@ -82,7 +84,7 @@
     .container {
       width: 100%;
       box-sizing: border-box;
-      padding: 1.5rem;
+      padding: 1.25rem;
       background: rgba(252, 0, 0, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 16px;
@@ -94,12 +96,22 @@
       color: white;
     }
 
+    .chatbox {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
     input[type="text"] {
       padding: 8px 12px;
       border-radius: 6px;
       border: none;
-      margin: 0 8px;
-      width: 220px;
+      width: 100%;
+      max-width: 220px;
+      box-sizing: border-box;
     }
 
     button {
@@ -119,17 +131,15 @@
     .history-box {
       width: 100%;
       box-sizing: border-box;
-      margin-top: 20px;
-      padding: 1.5rem;
+      margin: 10px 0;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+
+      padding: 1.25rem;
       background: rgba(0, 0, 0, 0.55);
       border-radius: 16px;
-    }
-
-    .chatbox {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 8px;
     }
 
     .msg {
@@ -138,7 +148,6 @@
       border-radius: 12px;
     }
 
-
     .user-highlight {
       background-color: #28a745;
       color: white;
@@ -146,17 +155,13 @@
       border-radius: 6px;
       font-weight: bold;
       display: inline-block;
-
-    }
-    .right{
-    float:right;
-    color:white;
-    margin-bottom 10px;
     }
 
-
-
-
+    .right {
+      text-align: right;
+      color: white;
+      margin-bottom: 10px;
+    }
 
     .bot-highlight {
       background-color: #ffffff;
@@ -166,10 +171,35 @@
       font-weight: bold;
       display: inline-block;
     }
+    .popup-header, h2, form { flex-shrink: 0; }
+.user-highlight, .bot-highlight {
+  max-width: 85%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px), (max-height: 650px) {
+  .main-popup-window {
+    width: 98%;
+    height: 98%;
+    padding: 12px;
+  }
+  .logo-img { width: 60px; }
+  h1, h2 { font-size: 20px; margin: 4px 0; }
+  .container, .history-box { padding: 8px; }
+  .chatbox label { width: 100%; text-align: center; }
+  input[type="text"] {
+    font-size: 16px;
+    min-width: 0;
+    flex: 1;
+  }
+}
+@media (max-height: 440px) {
+  .popup-header { display: none; }
+}
+
   </style>
 </head>
 <body>
-
   <div class="main-popup-window">
     <div class="popup-header">
       <h1>Crosspoint Technologies</h1>
@@ -177,32 +207,31 @@
     </div>
 
     <h2>Chatbot</h2>
-
-    <form method="post" action="/">
+<form method="post" action="/">
       <div class="container">
         <div class="chatbox">
-          <label for="questionvar">Enter a question: </label>
+          <label for="questionvar">Enter a question:</label>
           <input type="text" id="questionvar" placeholder="type here" name="questionvar" required>
           <button type="submit">answer is</button>
         </div>
       </div>
     </form>
 
+
     <div class="history-box">
       <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
-      <h3>Past Conversations :</h3>
-
-
-        {% for item in htmlhistory %}
-         <div style="margin-bottom: 10px;" >
-          <div class="right"><strong > You:</strong> <span class="user-highlight">{{ item.question }}</span> </div><br>
-             <br>
-             <br>
+      <h3>Past Conversations:</h3>
+      {% for item in htmlhistory %}
+        <div style="margin-bottom: 10px;">
+          <div class="right"><strong>You:</strong> <span class="user-highlight">{{ item.question }}</span></div><br><br><br>
           <div style="color:white"><strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span></div>
+
+            {% if htmlmiss >=3 %}
+             <label for="emailvar">Enter your email</label>
+             <input type="email" id="emailvar" placeholder="type here" name="emailvar" required>
+            {% endif %}
         </div>
-        {% endfor %}
-
-
+      {% endfor %}
 
     </div>
   </div>
@@ -211,12 +240,11 @@
     function addMessage(type, text) {
       const chatbox = document.getElementById("chatbox");
       const bubble = document.createElement("div");
-      bubble.className = "msg " + type; // "msg " plus the type ("user" or "bot")
+      bubble.className = "msg " + type;
       bubble.textContent = text;
-      chatbox.appendChild(bubble); // add the bubble at the END of the box
-      chatbox.scrollTop = chatbox.scrollHeight; // scroll down to the newest message
+      chatbox.appendChild(bubble);
+      chatbox.scrollTop = chatbox.scrollHeight;
     }
   </script>
-
 </body>
 </html>

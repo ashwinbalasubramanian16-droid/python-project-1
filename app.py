@@ -46,13 +46,14 @@ def home():
                 misscount += 1
                 if misscount >= 3:
                     cb = "Sorry, our team will contact you soon."
-                    misscount = 0
+
             else:
                 misscount = 0
 
         history.append({"question": raw_question, "answer": cb})
+    print(misscount)
+    return render_template("index.html", htmlresult=cb, htmlhistory=history, htmlmiss=misscount)
 
-    return render_template("index.html", htmlresult=cb, htmlhistory=history)
 
 
 if __name__ == "__main__":
