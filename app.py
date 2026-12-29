@@ -72,7 +72,7 @@ def email():
 
     if request.method == "POST":
         user_email = request.form.get("emailvar")
-
+        questions = request.form.get("questionvar", "").strip()[:1000]
         msg = EmailMessage()
         msg["Subject"] = "Support Follow-Up"
         msg["From"] = "ashwinbalasubramanian16@gmail.com"
@@ -83,7 +83,8 @@ def email():
         owner_msg["From"] = 'ashwinbalasubramanian16@gmail.com'
         owner_msg["To"] = 'ashwinbalasubramanian16@gmail.com'
         owner_msg["Reply-To"] = user_email
-        owner_msg.set_content(f"A visitor asked for help on the chatbot.\n\nTheir email: {user_email}")
+        owner_msg.set_content(
+            f"A visitor asked for help on the chatbot.\n\nTheir email: {user_email}\n\nWhat they asked:\n{questions}")
 
         # Replace the second string below with your 16-character Google App Password
         with smtplib.SMTP_SSL("smtp." + "gmail.com", 465) as smtp:

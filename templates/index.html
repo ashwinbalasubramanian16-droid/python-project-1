@@ -253,6 +253,7 @@
     const emailForm = document.getElementById("emailform");
     const emailBtn = document.getElementById("emailbtn");
     let missCount = 0;   // each visitor's browser keeps its own count
+    let missedQuestions = [];   // questions the bot could not answer
 
     // type is "user" or "bot"
     function addMessage(type, text) {
@@ -294,6 +295,7 @@
         const data = await response.json();
         addMessage("bot", data.reply);
         missCount = data.miss_count;
+        if (data.miss_count > 0 || data.ask_email) missedQuestions.push(message);
         ended = data.ended;
         if (data.ask_email) {
           emailForm.hidden = false;
@@ -316,10 +318,13 @@
       event.preventDefault();
       emailBtn.disabled = true;
       try {
-        const response = await fetch("/email", { method: "POST", body: new FormData(emailForm) });
+        const formData = new FormData(emailForm);
+        formData.append("questionvar", missedQuestions.join("\n"));
+        const response = await fetch("/email", { method: "POST", body: formData });
         if (!response.ok) throw new Error("Server error " + response.status);
         const data = await response.json();
         addMessage("bot", data.reply);
+        missedQuestions = [];
         emailForm.reset();
         emailForm.hidden = true;
       } catch (error) {
@@ -331,6 +336,7 @@
     newChatBtn.addEventListener("click", function () {
       messages.textContent = "";
       missCount = 0;
+      missedQuestions = [];
       emailForm.hidden = true;
       newChatBtn.hidden = true;
       setLocked(false);
