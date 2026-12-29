@@ -81,7 +81,7 @@ def email():
 
         # Replace the second string below with your 16-character Google App Password
         with smtplib.SMTP_SSL("smtp." + "gmail.com", 465) as smtp:
-            smtp.login("ashwinbalasubramanian16@gmail.com", "gzlq wfwh ufhj cuer")
+            smtp.login("ashwinbalasubramanian16@gmail.com", "fhfi xxrl mkub bcbf")
             smtp.send_message(msg)
 
         return jsonify({"reply": "Email sent!"})
