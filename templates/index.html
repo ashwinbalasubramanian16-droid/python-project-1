@@ -105,7 +105,8 @@
       width: 100%;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="email"] {
       padding: 8px 12px;
       border-radius: 6px;
       border: none;
@@ -171,32 +172,38 @@
       font-weight: bold;
       display: inline-block;
     }
-    .popup-header, h2, form { flex-shrink: 0; }
-.user-highlight, .bot-highlight {
-  max-width: 85%;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 480px), (max-height: 650px) {
-  .main-popup-window {
-    width: 98%;
-    height: 98%;
-    padding: 12px;
-  }
-  .logo-img { width: 60px; }
-  h1, h2 { font-size: 20px; margin: 4px 0; }
-  .container, .history-box { padding: 8px; }
-  .chatbox label { width: 100%; text-align: center; }
-  input[type="text"] {
-    font-size: 16px;
-    min-width: 0;
-    flex: 1;
-  }
-}
-@media (max-height: 440px) {
-  .popup-header { display: none; }
-}
 
+    .popup-header, h2, form {
+      flex-shrink: 0;
+    }
+
+    .user-highlight, .bot-highlight {
+      max-width: 85%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px), (max-height: 650px) {
+      .main-popup-window {
+        width: 98%;
+        height: 98%;
+        padding: 12px;
+      }
+      .logo-img { width: 60px; }
+      h1, h2 { font-size: 20px; margin: 4px 0; }
+      .container, .history-box { padding: 8px; }
+      .chatbox label { width: 100%; text-align: center; }
+      input[type="text"],
+      input[type="email"] {
+        font-size: 16px;
+        min-width: 0;
+        flex: 1;
+      }
+    }
+
+    @media (max-height: 440px) {
+      .popup-header { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -207,7 +214,7 @@
     </div>
 
     <h2>Chatbot</h2>
-<form method="post" action="/">
+    <form method="post" action="/">
       <div class="container">
         <div class="chatbox">
           <label for="questionvar">Enter a question:</label>
@@ -217,7 +224,6 @@
       </div>
     </form>
 
-
     <div class="history-box">
       <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
       <h3>Past Conversations:</h3>
@@ -225,14 +231,15 @@
         <div style="margin-bottom: 10px;">
           <div class="right"><strong>You:</strong> <span class="user-highlight">{{ item.question }}</span></div><br><br><br>
           <div style="color:white"><strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span></div>
-
-            {% if htmlmiss >=3 %}
-             <label for="emailvar">Enter your email</label>
-             <input type="email" id="emailvar" placeholder="type here" name="emailvar" required>
-            {% endif %}
         </div>
       {% endfor %}
 
+      {% if htmlmiss >= 3 %}
+        <form action="/email" method="POST" style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="email" name="emailvar" placeholder="Enter your email" required>
+          <button type="submit">Send</button>
+        </form>
+      {% endif %}
     </div>
   </div>
 
