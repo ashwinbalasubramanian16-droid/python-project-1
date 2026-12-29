@@ -78,10 +78,17 @@ def email():
         msg["From"] = "ashwinbalasubramanian16@gmail.com"
         msg["To"] = user_email
         msg.set_content("Hi! Our team received your message and will contact you soon.")
+        owner_msg = EmailMessage()
+        owner_msg["Subject"] = "New chatbot support request"
+        owner_msg["From"] = 'ashwinbalasubramanian16@gmail.com'
+        owner_msg["To"] = 'ashwinbalasubramanian16@gmail.com'
+        owner_msg["Reply-To"] = user_email
+        owner_msg.set_content(f"A visitor asked for help on the chatbot.\n\nTheir email: {user_email}")
 
         # Replace the second string below with your 16-character Google App Password
         with smtplib.SMTP_SSL("smtp." + "gmail.com", 465) as smtp:
             smtp.login("ashwinbalasubramanian16@gmail.com", "fhfi xxrl mkub bcbf")
+            smtp.send_message(owner_msg)
             smtp.send_message(msg)
 
         return jsonify({"reply": "Email sent!"})
