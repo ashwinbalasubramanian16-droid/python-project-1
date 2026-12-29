@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chatbot</title>
   <style>
@@ -125,10 +126,6 @@
       cursor: pointer;
     }
 
-    h3, li {
-      color: white;
-    }
-
     .history-box {
       width: 100%;
       box-sizing: border-box;
@@ -143,10 +140,24 @@
       border-radius: 16px;
     }
 
-    .msg {
-      max-width: 70%;
-      padding: 8px 12px;
-      border-radius: 12px;
+    .left {
+      text-align: left;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    #emailform label {
+      color: white;
+      font-weight: bold;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button:disabled, input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .user-highlight {
@@ -214,44 +225,117 @@
     </div>
 
     <h2>Chatbot</h2>
-    <form method="post" action="/">
+    <form id="chatform">
       <div class="container">
         <div class="chatbox">
-          <label for="questionvar">Enter a question:</label>
-          <input type="text" id="questionvar" placeholder="type here" name="questionvar" required>
-          <button type="submit">answer is</button>
+          <label for="question">Enter a question:</label>
+          <input type="text" id="question" maxlength="300" autocomplete="off" required>
+          <button type="submit" id="sendbtn">Send</button>
         </div>
       </div>
     </form>
 
-    <div class="history-box">
-      <h3>Result: <span class="bot-highlight">{{ htmlresult }}</span></h3>
-      <h3>Past Conversations:</h3>
-      {% for item in htmlhistory %}
-        <div style="margin-bottom: 10px;">
-          <div class="right"><strong>You:</strong> <span class="user-highlight">{{ item.question }}</span></div><br><br><br>
-          <div style="color:white"><strong>Bot:</strong> <span class="bot-highlight">{{ item.answer }}</span></div>
-        </div>
-      {% endfor %}
-
-      {% if htmlmiss >= 3 %}
-        <form action="/email" method="POST" style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="email" name="emailvar" placeholder="Enter your email" required>
-          <button type="submit">Send</button>
-        </form>
-      {% endif %}
-    </div>
+    <div class="history-box" id="messages" aria-live="polite"></div>
+    <form id="emailform" class="chatbox" hidden>
+      <label for="emailvar">Enter your email:</label>
+      <input type="email" id="emailvar" name="emailvar" required>
+      <button type="submit" id="emailbtn">Send email</button>
+    </form>
+    <button type="button" id="newchat" hidden>Start new chat</button>
   </div>
 
   <script>
+    const form = document.getElementById("chatform");
+    const input = document.getElementById("question");
+    const sendBtn = document.getElementById("sendbtn");
+    const messages = document.getElementById("messages");
+    const newChatBtn = document.getElementById("newchat");
+    const emailForm = document.getElementById("emailform");
+    const emailBtn = document.getElementById("emailbtn");
+    let missCount = 0;   // each visitor's browser keeps its own count
+
+    // type is "user" or "bot"
     function addMessage(type, text) {
-      const chatbox = document.getElementById("chatbox");
-      const bubble = document.createElement("div");
-      bubble.className = "msg " + type;
-      bubble.textContent = text;
-      chatbox.appendChild(bubble);
-      chatbox.scrollTop = chatbox.scrollHeight;
+      const row = document.createElement("div");
+      row.className = type === "user" ? "right" : "left";
+      const name = document.createElement("strong");
+      name.textContent = type === "user" ? "You: " : "Bot: ";
+      row.appendChild(name);
+      const bubble = document.createElement("span");
+      bubble.className = type + "-highlight";
+      bubble.textContent = text;   // textContent keeps typed HTML from running
+      row.appendChild(bubble);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
     }
+
+    function setLocked(locked) {
+      input.disabled = locked;
+      sendBtn.disabled = locked;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();    // stop the page from reloading
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage("user", message);
+      input.value = "";
+      setLocked(true);
+
+      let ended = false;
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: message, miss_count: missCount })
+        });
+        if (!response.ok) throw new Error("Server error " + response.status);
+        const data = await response.json();
+        addMessage("bot", data.reply);
+        missCount = data.miss_count;
+        ended = data.ended;
+        if (data.ask_email) {
+          emailForm.hidden = false;
+          messages.scrollTop = messages.scrollHeight;   // keep the last reply visible
+        }
+      } catch (error) {
+        addMessage("bot", "Sorry, something went wrong. Please try again.");
+      }
+
+      if (ended) {
+        newChatBtn.hidden = false;   // user said bye: keep the box locked
+        messages.scrollTop = messages.scrollHeight;
+      } else {
+        setLocked(false);
+        input.focus();
+      }
+    });
+
+    emailForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      emailBtn.disabled = true;
+      try {
+        const response = await fetch("/email", { method: "POST", body: new FormData(emailForm) });
+        if (!response.ok) throw new Error("Server error " + response.status);
+        const data = await response.json();
+        addMessage("bot", data.reply);
+        emailForm.reset();
+        emailForm.hidden = true;
+      } catch (error) {
+        addMessage("bot", "Sorry, the email could not be sent. Please try again.");
+      }
+      emailBtn.disabled = false;
+    });
+
+    newChatBtn.addEventListener("click", function () {
+      messages.textContent = "";
+      missCount = 0;
+      emailForm.hidden = true;
+      newChatBtn.hidden = true;
+      setLocked(false);
+      input.focus();
+    });
   </script>
 </body>
 </html>

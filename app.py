@@ -1,13 +1,14 @@
 from  smalltalk import find_small_talk
+
 import re
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request,jsonify
 import smtplib
 from email.message import EmailMessage
 
 app = Flask(__name__)
 
-history = []
-misscount = 0
+
+
 
 chatbot_qa = {
     "what is python": "Python is a popular, easy-to-read programming language used for web development, AI, and more.",
@@ -20,41 +21,51 @@ chatbot_qa = {
     "2+2": "4",
     "2+3": "5",
 }
+def clean(text):
 
-@app.route("/", methods=["GET", "POST"])
+    text = re.sub(r"[^a-z0-9+ ]", " ", text.lower())
+    text = re.sub(r"(.)\1{2,}", r"\1\1", text)
+    return " ".join(text.split())
+def find_answer(text):
+
+    padded = " " + text + " "
+    for question, answer in chatbot_qa.items():
+        if " " + question + " " in padded:
+            return answer
+
+    return None
+@app.route("/")
 def home():
-    global misscount
-    cb = ""
+    return render_template("index.html")
+@app.route("/chat", methods=["POST"])
+def chat():
+    data = request.get_json(silent=True) or {}
+    message = str(data.get("message", "")).strip()[:300]
+    try:
+        miss_count = int(data.get("miss_count", 0))
+    except (TypeError, ValueError):
+        miss_count = 0
 
-    if request.method == "GET":
-        history.clear()
-        misscount = 0
+    if not message:
+        return jsonify({"reply": "Please type a message.", "miss_count": miss_count})
 
-    if request.method == "POST":
-        raw_question = request.form.get("questionvar", "").strip()
-        small_talk_reply, _ = find_small_talk(raw_question)
+    text = clean(message)
+# 1. company topics and exact questions first,
+    #    so "hi, what are your services" gets the services answer
+    reply = find_answer(text)
+    if reply:
+        return jsonify({"reply": reply, "miss_count": 0})
 
-        if small_talk_reply:
-            cb = small_talk_reply
-            misscount = 0
-        else:
-            cleaned = re.sub(r"[^\w\s+]", "", raw_question.lower())
-            cleaned = re.sub(r"(.)\1{2,}", r"\1\1", cleaned)
-            cb = chatbot_qa.get(cleaned, "Sorry, I don't understand that yet.")
-
-            if cb == "Sorry, I don't understand that yet.":
-                misscount += 1
-                if misscount >= 3:
-                    cb = "Sorry, our team will contact you soon."
-            else:
-                misscount = 0
-
-        history.append({"question": raw_question, "answer": cb})
-        print(f"Miss count: {misscount}")
-
-    return render_template("index.html", htmlresult=cb, htmlhistory=history, htmlmiss=misscount)
-
-
+    # 2. greetings and polite words
+    reply, ends_chat = find_small_talk(message)
+    if reply:
+        return jsonify({"reply": reply, "miss_count": 0, "ended": ends_chat})
+        # 3. the bot did not understand
+    miss_count+=1
+    if miss_count == 1:
+        return jsonify({"reply": "Sorry, I don't understand that yet.", "miss_count": 1})
+    else:
+        return jsonify({"reply": "Sorry, our team will contact you soon.", "miss_count": 0, "ask_email": True})
 @app.route("/email", methods=["GET", "POST"])
 def email():
     global misscount
@@ -70,13 +81,12 @@ def email():
 
         # Replace the second string below with your 16-character Google App Password
         with smtplib.SMTP_SSL("smtp." + "gmail.com", 465) as smtp:
-            smtp.login("ashwinbalasubramanian16@gmail.com", "ekba iqic bjeo jit")
+            smtp.login("ashwinbalasubramanian16@gmail.com", "gzlq wfwh ufhj cuer")
             smtp.send_message(msg)
 
-        misscount = 0
-        return render_template("index.html", htmlresult="Email sent!", htmlhistory=history, htmlmiss=misscount)
+        return jsonify({"reply": "Email sent!"})
 
-    return render_template("index.html", htmlresult="", htmlhistory=history, htmlmiss=misscount)
+
 
 
 if __name__ == "__main__":
